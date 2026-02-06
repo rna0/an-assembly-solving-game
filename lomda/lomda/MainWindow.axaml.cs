@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
@@ -72,44 +73,40 @@ namespace lomda
 
         void config_num_of_questions()
         {
-            const int BufferSize = 128;
-
-            if (File.Exists(DirPath + "questions.dat"))
+            string path = DirPath + "questions.json";
+            if (File.Exists(path))
             {
-                using (var fileStream = File.OpenRead(DirPath + "questions.dat"))
-                using (var streamReader = new StreamReader(fileStream, Encoding.UTF8, true, BufferSize))
-                {
-                    string? line = streamReader.ReadLine();
-                    if (line != null)
-                        question_num_max = int.Parse(line.Substring(21));
-                }
+                string json = File.ReadAllText(path, Encoding.UTF8);
+                using var doc = JsonDocument.Parse(json);
+                question_num_max = doc.RootElement.GetProperty("questions").GetArrayLength();
             }
             else
             {
-                _deferredError = "Could not find questions.dat";
+                _deferredError = "Could not find questions.json";
             }
         }
 
         private async void help_Click(object? sender, RoutedEventArgs e)
         {
             string message = "";
-            const int BufferSize = 128;
+            string path = DirPath + "help.json";
 
-            if (File.Exists(DirPath + "help.txt"))
+            if (File.Exists(path))
             {
-                using (var fileStream = File.OpenRead(DirPath + "help.txt"))
-                using (var streamReader = new StreamReader(fileStream, Encoding.UTF8, true, BufferSize))
+                string json = File.ReadAllText(path, Encoding.UTF8);
+                using var doc = JsonDocument.Parse(json);
+                var root = doc.RootElement;
+
+                message = root.GetProperty("title").GetString() + "\n";
+                foreach (var entry in root.GetProperty("instructions").EnumerateArray())
                 {
-                    string? line;
-                    while ((line = streamReader.ReadLine()) != null)
-                    {
-                        message += line + "\n";
-                    }
+                    message += entry.GetProperty("name").GetString() + " - "
+                             + entry.GetProperty("description").GetString() + "\n";
                 }
             }
             else
             {
-                message = "Could not find help.txt";
+                message = "Could not find help.json";
             }
 
             message += "\n-made by rna0 \u00a9 2019 - 2026";
@@ -261,53 +258,26 @@ namespace lomda
             B = 0;
             C = 0;
             ip = 0;
-            bool in_line = false;
-            const int BufferSize = 128;
 
-            if (File.Exists(DirPath + "questions.dat"))
+            string path = DirPath + "questions.json";
+            if (File.Exists(path))
             {
-                using (var fileStream = File.OpenRead(DirPath + "questions.dat"))
-                using (var streamReader = new StreamReader(fileStream, Encoding.UTF8, true, BufferSize))
-                {
-                    string? line;
-                    while ((line = streamReader.ReadLine()) != null)
-                    {
-                        if (line == "START: " + question_num.ToString())
-                            in_line = true;
-                        else if (line == "END: " + question_num.ToString())
-                            in_line = false;
-                        else if (in_line)
-                        {
-                            switch (line.Substring(0, 2))
-                            {
-                                case "S ":
-                                    S.Push(int.Parse(line[2].ToString()));
-                                    break;
-                                case "A ":
-                                    A = int.Parse(line[2].ToString());
-                                    break;
-                                case "B ":
-                                    B = int.Parse(line[2].ToString());
-                                    break;
-                                case "C ":
-                                    C = int.Parse(line[2].ToString());
-                                    break;
-                                case "Q ":
-                                    richTextBox1.Text = line.Substring(2);
-                                    break;
-                                case "W ":
-                                    question = line.Substring(2);
-                                    break;
-                                default:
-                                    break;
-                            }
-                        }
-                    }
-                }
+                string json = File.ReadAllText(path, Encoding.UTF8);
+                using var doc = JsonDocument.Parse(json);
+                var q = doc.RootElement.GetProperty("questions")[question_num - 1];
+
+                foreach (var val in q.GetProperty("stack").EnumerateArray())
+                    S.Push(val.GetInt32());
+
+                A = q.GetProperty("A").GetInt32();
+                B = q.GetProperty("B").GetInt32();
+                C = q.GetProperty("C").GetInt32();
+                richTextBox1.Text = q.GetProperty("text").GetString();
+                question = q.GetProperty("solution").GetString() ?? "";
             }
             else
             {
-                _deferredError = "Could not find questions.dat";
+                _deferredError = "Could not find questions.json";
             }
         }
 

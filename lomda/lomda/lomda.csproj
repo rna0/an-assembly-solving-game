@@ -18,8 +18,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="questions.dat" CopyToOutputDirectory="PreserveNewest" />
-    <None Update="help.txt" CopyToOutputDirectory="PreserveNewest" Condition="Exists('help.txt')" />
+    <None Update="questions.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="help.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
