@@ -19,10 +19,10 @@
         <!-- Top toolbar row -->
         <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
             <Button Name="help" Content="?" Width="29" Height="28" Background="#FFFF00" Foreground="Black"
-                    Click="help_Click" Margin="0,0,4,0" />
+                    Click="Help_Click" Margin="0,0,4,0" />
             <Button Name="check_please" Content="&#x2714;" Width="29" Height="28" Background="#80FF80"
                     Foreground="Black"
-                    Click="check_please_Click" Margin="0,0,8,0" />
+                    Click="CheckPlease_Click" Margin="0,0,8,0" />
             <TextBlock Name="label1" Text="Question Number: 01" VerticalAlignment="Center" />
         </StackPanel>
 
@@ -56,50 +56,50 @@
             </Grid.ColumnDefinitions>
 
             <!-- Row 0: PUSH / PULL -->
-            <Button Content="PUSH" Grid.Row="0" Grid.Column="0" Margin="1" Click="PUSH_Click" />
-            <Button Content="PULL" Grid.Row="0" Grid.Column="1" Margin="1" Click="PULL_Click" />
+            <Button Content="PUSH" Tag="PUSH" Grid.Row="0" Grid.Column="0" Margin="1" Click="Instruction_Click" />
+            <Button Content="PULL" Tag="PULL" Grid.Row="0" Grid.Column="1" Margin="1" Click="Instruction_Click" />
 
             <!-- Row 1: LOOP / ELOOP -->
-            <Button Content="LOOP" Grid.Row="1" Grid.Column="0" Margin="1" Click="LOOP_Click" />
-            <Button Content="ELOOP" Grid.Row="1" Grid.Column="1" Margin="1" Click="ELOOP_Click" />
+            <Button Content="LOOP" Tag="LOOP" Grid.Row="1" Grid.Column="0" Margin="1" Click="Instruction_Click" />
+            <Button Content="ELOOP" Tag="ELOOP" Grid.Row="1" Grid.Column="1" Margin="1" Click="Instruction_Click" />
 
             <!-- Row 2: INC / DEC -->
-            <Button Content="INC" Grid.Row="2" Grid.Column="0" Margin="1" Click="INC_Click" />
-            <Button Content="DEC" Grid.Row="2" Grid.Column="1" Margin="1" Click="DEC_Click" />
+            <Button Content="INC" Tag="INC" Grid.Row="2" Grid.Column="0" Margin="1" Click="Instruction_Click" />
+            <Button Content="DEC" Tag="DEC" Grid.Row="2" Grid.Column="1" Margin="1" Click="Instruction_Click" />
 
             <!-- Row 3: MOV A B / MOV B A -->
-            <Button Content="MOV A B" Grid.Row="3" Grid.Column="0" Margin="1" Click="MOVAB_Click" />
-            <Button Content="MOV B A" Grid.Row="3" Grid.Column="1" Margin="1" Click="MOVBA_Click" />
+            <Button Content="MOV A B" Tag="MOV A B" Grid.Row="3" Grid.Column="0" Margin="1" Click="Instruction_Click" />
+            <Button Content="MOV B A" Tag="MOV B A" Grid.Row="3" Grid.Column="1" Margin="1" Click="Instruction_Click" />
 
             <!-- Row 4: MOV A C / MOV C A -->
-            <Button Content="MOV A C" Grid.Row="4" Grid.Column="0" Margin="1" Click="MOVAC_Click" />
-            <Button Content="MOV C A" Grid.Row="4" Grid.Column="1" Margin="1" Click="MOVCA_Click" />
+            <Button Content="MOV A C" Tag="MOV A C" Grid.Row="4" Grid.Column="0" Margin="1" Click="Instruction_Click" />
+            <Button Content="MOV C A" Tag="MOV C A" Grid.Row="4" Grid.Column="1" Margin="1" Click="Instruction_Click" />
 
             <!-- Row 5: ADD / SUB -->
-            <Button Content="ADD" Grid.Row="5" Grid.Column="0" Margin="1" Click="ADD_Click" />
-            <Button Content="SUB" Grid.Row="5" Grid.Column="1" Margin="1" Click="SUB_Click" />
+            <Button Content="ADD" Tag="ADD" Grid.Row="5" Grid.Column="0" Margin="1" Click="Instruction_Click" />
+            <Button Content="SUB" Tag="SUB" Grid.Row="5" Grid.Column="1" Margin="1" Click="Instruction_Click" />
 
             <!-- Row 6: MUL / DIV -->
-            <Button Content="MUL" Grid.Row="6" Grid.Column="0" Margin="1" Click="MUL_Click" />
-            <Button Content="DIV" Grid.Row="6" Grid.Column="1" Margin="1" Click="DIV_Click" />
+            <Button Content="MUL" Tag="MUL" Grid.Row="6" Grid.Column="0" Margin="1" Click="Instruction_Click" />
+            <Button Content="DIV" Tag="DIV" Grid.Row="6" Grid.Column="1" Margin="1" Click="Instruction_Click" />
 
             <!-- Row 7: FINISH / DELETE -->
-            <Button Content="FINISH" Grid.Row="7" Grid.Column="0" Margin="1" Click="FINISH_Click" />
-            <Button Content="DELETE" Grid.Row="7" Grid.Column="1" Margin="1" Click="DELETE_Click" />
+            <Button Content="FINISH" Tag="FINISH" Grid.Row="7" Grid.Column="0" Margin="1" Click="Instruction_Click" />
+            <Button Content="DELETE" Grid.Row="7" Grid.Column="1" Margin="1" Click="Delete_Click" />
 
             <!-- Row 8: Line Down / Line Up (blue) -->
             <Button Content="Line Down" Grid.Row="8" Grid.Column="0" Margin="1"
-                    Background="#8080FF" Foreground="Black" Click="LINEDOWN_Click" />
+                    Background="#8080FF" Foreground="Black" Click="LineDown_Click" />
             <Button Content="Line Up" Grid.Row="8" Grid.Column="1" Margin="1"
-                    Background="#8080FF" Foreground="Black" Click="LINEUP_Click" />
+                    Background="#8080FF" Foreground="Black" Click="LineUp_Click" />
 
             <!-- Row 9: prev (red) / next (green) with Hebrew text -->
             <Button Name="prevbutton" Grid.Row="9" Grid.Column="0" Margin="1"
-                    Background="#FF8080" Foreground="Black" Click="prevbutton_Click">
+                    Background="#FF8080" Foreground="Black" Click="PrevButton_Click">
                 <TextBlock Text="&#x5d4;&#x5e7;&#x5d5;&#x5d3;&#x5dd;" FlowDirection="RightToLeft" />
             </Button>
             <Button Name="nextbutton" Grid.Row="9" Grid.Column="1" Margin="1"
-                    Background="#80FF80" Foreground="Black" Click="nextbutton_Click">
+                    Background="#80FF80" Foreground="Black" Click="NextButton_Click">
                 <TextBlock Text="&#x5d4;&#x5d1;&#x5d0;" FlowDirection="RightToLeft" />
             </Button>
         </Grid>
