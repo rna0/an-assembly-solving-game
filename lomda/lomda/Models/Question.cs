@@ -8,4 +8,5 @@ public record Question(
     int B,
     int C,
     string Text,
-    string Solution);
+    string Solution,
+    int OptimalLines);

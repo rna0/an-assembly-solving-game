@@ -35,7 +35,8 @@ public class QuestionRepository
                 B: q.GetProperty("B").GetInt32(),
                 C: q.GetProperty("C").GetInt32(),
                 Text: q.GetProperty("text").GetString() ?? "",
-                Solution: q.GetProperty("solution").GetString() ?? ""));
+                Solution: q.GetProperty("solution").GetString() ?? "",
+                OptimalLines: q.GetProperty("optimalLines").GetInt32()));
         }
 
         return null;

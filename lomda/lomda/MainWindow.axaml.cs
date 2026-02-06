@@ -106,7 +106,18 @@ namespace lomda
             else
             {
                 var (success, error) = _vm.CheckSolution(q.Solution, result);
-                message = success ? "sucsess" : (error ?? "fail");
+                if (success)
+                {
+                    message = "sucsess";
+                    int userLines = opcodes.Count;
+                    int diff = userLines - q.OptimalLines;
+                    if (diff > 0)
+                        message += $"\nYou can solve this in {diff} fewer lines! (optimal: {q.OptimalLines})";
+                }
+                else
+                {
+                    message = error ?? "fail";
+                }
             }
 
             var box = MessageBoxManager.GetMessageBoxStandard("Result", message, ButtonEnum.Ok);
