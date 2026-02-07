@@ -35,7 +35,7 @@ public class AssemblyVm
                     break;
                 case Opcode.Pull:
                     if (_stack.Count == 0)
-                        return new VmResult(false, "PULL from empty stack", Array.Empty<int>(), _a, _b, _c);
+                        return new VmResult(false, "Whoa! You tried to PULL from an empty stack — there's nothing left to grab!", Array.Empty<int>(), _a, _b, _c);
                     _b = _stack.Pop();
                     break;
                 case Opcode.Loop:
@@ -86,7 +86,7 @@ public class AssemblyVm
         }
 
         // Ran off the end without FINISH
-        return new VmResult(false, "Program ended without FINISH", _stack.ToArray(), _a, _b, _c);
+        return new VmResult(false, "Hold on! Your program ended without a FINISH — seal the deal!", _stack.ToArray(), _a, _b, _c);
     }
 
     public (bool Success, string? Error) CheckSolution(string solution, VmResult result)

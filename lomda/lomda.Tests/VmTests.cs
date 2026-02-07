@@ -8,7 +8,7 @@ namespace lomda.Tests;
 public class VmTests
 {
     private static Question MakeQuestion(int[] stack, int a = 0, int b = 0, int c = 0)
-        => new(stack, a, b, c, "", "", 0);
+        => new(stack, a, b, c, "", "", 0, System.Array.Empty<string>());
 
     [Fact]
     public void PullFromEmptyStack_ReturnsError()
@@ -19,7 +19,8 @@ public class VmTests
         var result = vm.Execute([Opcode.Pull]);
 
         Assert.False(result.Success);
-        Assert.Contains("PULL from empty stack", result.ErrorMessage);
+        Assert.Contains("PULL", result.ErrorMessage);
+        Assert.Contains("empty stack", result.ErrorMessage);
     }
 
     [Fact]
@@ -31,7 +32,7 @@ public class VmTests
         var result = vm.Execute([Opcode.Pull]);
 
         Assert.False(result.Success);
-        Assert.Contains("without FINISH", result.ErrorMessage);
+        Assert.Contains("without a FINISH", result.ErrorMessage);
     }
 
     [Fact]
@@ -43,7 +44,7 @@ public class VmTests
         var result = vm.Execute([]);
 
         Assert.False(result.Success);
-        Assert.Contains("without FINISH", result.ErrorMessage);
+        Assert.Contains("without a FINISH", result.ErrorMessage);
     }
 
     [Fact]

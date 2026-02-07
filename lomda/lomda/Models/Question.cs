@@ -9,4 +9,5 @@ public record Question(
     int C,
     string Text,
     string Solution,
-    int OptimalLines);
+    int OptimalLines,
+    IReadOnlyList<string> Steps);

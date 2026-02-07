@@ -41,7 +41,7 @@ public class QuestionSolutionTests
     private static void RunAndAssert(int[] stack, int a, int b, int c,
         string solution, string program, int expectedLines)
     {
-        var question = new Question(stack, a, b, c, "", solution, expectedLines);
+        var question = new Question(stack, a, b, c, "", solution, expectedLines, System.Array.Empty<string>());
         var vm = new AssemblyVm();
         vm.Reset(question);
 

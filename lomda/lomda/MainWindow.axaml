@@ -18,11 +18,14 @@
 
         <!-- Top toolbar row -->
         <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-            <Button Name="help" Content="?" Width="29" Height="28" Background="#FFFF00" Foreground="Black"
+            <Button Name="help" Content="Help" Height="28" Background="#FFFF00" Foreground="Black"
                     Click="Help_Click" Margin="0,0,4,0" />
-            <Button Name="check_please" Content="&#x2714;" Width="29" Height="28" Background="#80FF80"
+            <Button Name="check_please" Content="Verify" Height="28" Background="#80FF80"
                     Foreground="Black"
-                    Click="CheckPlease_Click" Margin="0,0,8,0" />
+                    Click="CheckPlease_Click" Margin="0,0,4,0" />
+            <Button Name="show_solution" Content="Show Solution" Height="28" Background="#FFB347"
+                    Foreground="Black"
+                    Click="ShowSolution_Click" Margin="0,0,8,0" />
             <TextBlock Name="label1" Text="Question Number: 01" VerticalAlignment="Center" />
         </StackPanel>
 

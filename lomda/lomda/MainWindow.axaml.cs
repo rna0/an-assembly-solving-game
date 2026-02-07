@@ -98,29 +98,46 @@ namespace lomda
             var opcodes = _instructionManager.ToOpcodeList();
             VmResult result = _vm.Execute(opcodes);
 
+            string title;
             string message;
             if (!result.Success)
             {
-                message = result.ErrorMessage ?? "fail";
+                title = "Oops!";
+                message = result.ErrorMessage ?? "Something went wrong — but don't let that stop you!";
             }
             else
             {
                 var (success, error) = _vm.CheckSolution(q.Solution, result);
                 if (success)
                 {
-                    message = "sucsess";
+                    title = "VICTORY!";
+                    message = "Absolutely brilliant — you crushed it!";
                     int userLines = opcodes.Count;
                     int diff = userLines - q.OptimalLines;
                     if (diff > 0)
-                        message += $"\nYou can solve this in {diff} fewer lines! (optimal: {q.OptimalLines})";
+                        message += $"\n\nBut you're capable of even more — try solving it in {diff} fewer lines! (optimal: {q.OptimalLines})";
                 }
                 else
                 {
-                    message = error ?? "fail";
+                    title = "Not Quite!";
+                    message = error ?? "So close! The answer isn't right yet — keep pushing, you've got this!";
                 }
             }
 
-            var box = MessageBoxManager.GetMessageBoxStandard("Result", message, ButtonEnum.Ok);
+            var box = MessageBoxManager.GetMessageBoxStandard(title, message, ButtonEnum.Ok);
+            await box.ShowWindowDialogAsync(this);
+        }
+
+        private async void ShowSolution_Click(object? sender, RoutedEventArgs e)
+        {
+            if (_questionRepo.Count == 0) return;
+
+            Question q = _questionRepo.Get(_questionNumber);
+            var lines = new List<string>();
+            for (int i = 0; i < q.Steps.Count; i++)
+                lines.Add($"{(i + 1).ToString("D4")} {q.Steps[i]}");
+            string display = string.Join("\n", lines);
+            var box = MessageBoxManager.GetMessageBoxStandard("Solution", display, ButtonEnum.Ok);
             await box.ShowWindowDialogAsync(this);
         }
 

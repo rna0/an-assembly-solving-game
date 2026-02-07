@@ -29,6 +29,11 @@ public class QuestionRepository
             foreach (var val in q.GetProperty("stack").EnumerateArray())
                 stack.Add(val.GetInt32());
 
+            var steps = new List<string>();
+            if (q.TryGetProperty("steps", out var stepsEl))
+                foreach (var s in stepsEl.EnumerateArray())
+                    steps.Add(s.GetString() ?? "");
+
             _questions.Add(new Question(
                 Stack: stack,
                 A: q.GetProperty("A").GetInt32(),
@@ -36,7 +41,8 @@ public class QuestionRepository
                 C: q.GetProperty("C").GetInt32(),
                 Text: q.GetProperty("text").GetString() ?? "",
                 Solution: q.GetProperty("solution").GetString() ?? "",
-                OptimalLines: q.GetProperty("optimalLines").GetInt32()));
+                OptimalLines: q.GetProperty("optimalLines").GetInt32(),
+                Steps: steps));
         }
 
         return null;
