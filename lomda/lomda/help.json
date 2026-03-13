@@ -1,0 +1,20 @@
+{
+  "title": "הסבר על הפעולות:",
+  "instructions": [
+    { "name": "A, B, C", "description": "אוגרים מאופסים מראש(אלא אם כן צויין אחרת בשאלה)" },
+    { "name": "push", "description": "מכניסה ערך מ-B למחסנית ולא מאפסת את B" },
+    { "name": "pull", "description": "מוציאה ערך מהמחסנית ומכניסה ל-B" },
+    { "name": "loop", "description": "מציינת תחילת לולאה" },
+    { "name": "Eloop", "description": "מורידה את ערך C ב-1 וחוזרת למקום שכתוב loop, הלולאה תתבצע עד שערך C יהיה 0" },
+    { "name": "inc", "description": "מוסיפה 1 ל - C" },
+    { "name": "dec", "description": "מחסירה 1 מ - C" },
+    { "name": "mov", "description": "העברת ערך המשתנה מימין למשתנה משמאל ללא מחיקת ערך המשתנה מימין." },
+    { "name": "add", "description": "מוסיפה את ערך B מ-A" },
+    { "name": "sub", "description": "מחסירה את ערך B מ-A" },
+    { "name": "mul", "description": "מכפילה את ערך B מ-A" },
+    { "name": "div", "description": "מחלקת את ערך B מ-A" },
+    { "name": "finish", "description": "חובה לכתוב בסוף תכנית." },
+    { "name": "line up/ down", "description": "מעלה או מוריד את השורה שסומנה עם העכבר כדי לאפשר גישה עקיפה לטקסט." },
+    { "name": "delete", "description": "אם טעיתם ניתן למחוק את השורה המסומנת עם העכבר עם מקש זה." }
+  ]
+}

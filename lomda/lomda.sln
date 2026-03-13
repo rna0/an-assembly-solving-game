@@ -5,6 +5,8 @@ VisualStudioVersion = 16.0.29424.173
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "lomda", "lomda\lomda.csproj", "{4319272D-ABCC-42C7-8235-E62B6EC0E2F3}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "lomda.Tests", "lomda.Tests\lomda.Tests.csproj", "{E0197D18-A602-42A4-B04D-DE72A42115E6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{4319272D-ABCC-42C7-8235-E62B6EC0E2F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4319272D-ABCC-42C7-8235-E62B6EC0E2F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4319272D-ABCC-42C7-8235-E62B6EC0E2F3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E0197D18-A602-42A4-B04D-DE72A42115E6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E0197D18-A602-42A4-B04D-DE72A42115E6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E0197D18-A602-42A4-B04D-DE72A42115E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E0197D18-A602-42A4-B04D-DE72A42115E6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
